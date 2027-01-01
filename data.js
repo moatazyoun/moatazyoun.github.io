@@ -24,7 +24,7 @@ const DATA = {
 
   /* ---------- Hero stats ---------- */
   stats: [
-    { value: "4+",  label: { en: "Years of experience",       ar: "سنوات خبرة" } },
+    { value: "5+",  label: { en: "Years of experience",       ar: "سنوات خبرة" } },
     { value: "50+", label: { en: "km of paved corridor",      ar: "كم طرق مرصوفة" } },
     { value: "4",   label: { en: "Software & web products",   ar: "منتجات برمجية ومواقع" } }
   ],
