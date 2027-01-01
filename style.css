@@ -504,11 +504,16 @@ h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(i
 .brand:hover .ylogo{transform:translateY(-1px) scale(1.03);filter:drop-shadow(0 4px 14px rgba(227,190,74,.35))}
 @media (prefers-reduced-motion:reduce){.pcard,.ylogo{transition:none}}
 
-/* product logos */
-.plogo-wrap{display:inline-flex;align-items:center;min-width:0;max-width:100%}
-.plogo{height:36px;width:auto;max-width:min(190px,100%);object-fit:contain;display:block}
-.hl-tile .plogo{height:auto;max-height:30px;max-width:100%}
+/* product logos: always fit fully inside their card, never cropped */
+.plogo-wrap{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;max-width:100%}
+.plogo{width:auto;height:auto;max-width:100%;max-height:36px;object-fit:contain;display:block}
+.hl-tile{overflow:hidden}
+.hl-tile .plogo-wrap{padding:0 2px;box-sizing:border-box}
+.hl-tile .plogo{width:100%;max-width:100%;max-height:28px}
+.pcard .plogo-wrap{justify-content:flex-start;flex:1 1 auto}
+.pcard .plogo{max-width:min(190px,100%);max-height:36px}
+.modal-box .plogo{max-width:min(230px,100%);max-height:44px}
 .plogo-dark{display:none!important}
 :root[data-theme="dark"] .plogo-dark{display:block!important}
 :root[data-theme="dark"] .plogo-light{display:none!important}
-@media (max-width:640px){.plogo{height:30px;max-width:150px}.hl-tile .plogo{height:26px;max-width:132px}}
+@media (max-width:640px){.hl-tile{padding:10px 6px}.hl-tile .plogo{max-height:24px}.pcard .plogo{max-width:min(160px,100%);max-height:32px}}
