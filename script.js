@@ -47,6 +47,7 @@
     return '<span class="wm' + (c ? ' wm-p' : '') + '"' + st + ' role="img" aria-label="' + esc(parts.join('')) + '"><span class="wm-you" aria-hidden="true">y<span class="wm-ou">ou</span></span><span class="wm-tail" aria-hidden="true">' + esc(parts[1]) + '</span></span>';
   }
   function pname(p) {
+    if (p.logo && (p.logo.en || p.logo.ar)) return '<span class="plogo-wrap" role="img" aria-label="' + esc(tx(p.title)) + '"><img class="plogo" src="' + (p.logo[lang] || p.logo.en || p.logo.ar) + '" alt="" aria-hidden="true"></span>';
     if (p.logo) return '<span class="plogo-wrap" role="img" aria-label="' + esc(tx(p.title)) + '"><img class="plogo plogo-light" src="' + p.logo.light + '" alt="" aria-hidden="true"><img class="plogo plogo-dark" src="' + p.logo.dark + '" alt="" aria-hidden="true"></span>';
     if (!p.mark) return esc(tx(p.title));
     return '<span class="pname"' + colorStyle(p) + ' role="img" aria-label="' + esc(p.mark.join('')) + '"><span aria-hidden="true">' + esc(p.mark[0]) + '</span><span class="pname-tail" aria-hidden="true">' + esc(p.mark[1]) + '</span></span>';
