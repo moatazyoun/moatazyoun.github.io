@@ -322,3 +322,167 @@ html[lang="ar"] h1{line-height:1.3}
   .hl-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   REDESIGN — liquid glass · NumberFlow · spotlight · marquee
+   spring motion (Motion / Bézier) · drag reorder (dnd-kit)
+   ========================================================= */
+:root{
+  --spring:cubic-bezier(.22,1.36,.36,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --glass:color-mix(in srgb,var(--card) 66%,transparent);
+  --glass-line:color-mix(in srgb,#ffffff 16%,var(--line));
+  --glass-hi:inset 0 1px 0 color-mix(in srgb,#ffffff 22%,transparent),inset 0 -1px 0 color-mix(in srgb,#000000 18%,transparent);
+}
+:root[data-theme="light"]{
+  --glass:color-mix(in srgb,#ffffff 62%,transparent);
+  --glass-line:color-mix(in srgb,#0A0A0A 12%,var(--line));
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(10,10,10,.06);
+}
+body{overflow-x:clip}
+/* ambient colour orbs so the glass has something to refract */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(560px 380px at 12% -4%,color-mix(in srgb,#E3BE4A 13%,transparent),transparent 65%),
+    radial-gradient(520px 420px at 88% 22%,color-mix(in srgb,#4FC9A0 10%,transparent),transparent 65%),
+    radial-gradient(620px 460px at 50% 108%,color-mix(in srgb,#A78BFA 10%,transparent),transparent 65%)}
+:root[data-theme="light"] body::before{opacity:.55}
+
+/* reading progress */
+.read-progress{position:fixed;top:0;inset-inline-start:0;width:100%;height:3px;z-index:500;
+  background:linear-gradient(90deg,var(--accent),#4FC9A0,#A78BFA);
+  transform:scaleX(0);transform-origin:0 50%}
+html[dir="rtl"] .read-progress{transform-origin:100% 50%}
+
+/* liquid-glass header */
+.nav{background:color-mix(in srgb,var(--bg) 58%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border-bottom:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 8px 32px rgba(0,0,0,.18)}
+.nav-links a{transition:color .25s,background .25s,transform .35s var(--spring)}
+.nav-links a:hover{transform:translateY(-1px)}
+.icon-btn{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  transition:border-color .25s,color .25s,transform .45s var(--spring)}
+.icon-btn:hover{transform:translateY(-2px) scale(1.05)}
+.icon-btn:active{transform:scale(.94)}
+
+/* animated gradient name (React Bits / Magic UI) */
+h1 .accent{background:linear-gradient(100deg,var(--accent) 15%,color-mix(in srgb,var(--accent) 35%,#ffffff) 38%,#4FC9A0 55%,var(--accent) 80%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:grad-slide 7s ease-in-out infinite}
+@keyframes grad-slide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.section-head h2{position:relative;padding-bottom:8px}
+.section-head h2::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;width:56px;border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),#4FC9A0)}
+html[dir="rtl"] .section-head h2::after{background:linear-gradient(-90deg,var(--accent),#4FC9A0)}
+.kicker{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi)}
+.eyebrow{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+.open-pill::before{animation:pulse-dot 2.2s ease-out infinite}
+@keyframes pulse-dot{0%{box-shadow:0 0 0 0 #3fb95055}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* buttons: shine sweep + spring */
+.btn{position:relative;overflow:hidden;transition:transform .45s var(--spring),box-shadow .3s,border-color .25s,color .25s}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s var(--ease-out)}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-ghost{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+.btn:active{transform:scale(.96)}
+
+/* glass surfaces */
+.stat,.hero-line,.about-card,.t-item,.skill-card,.pcard,.pr-item,.cv-box,.c-card,.contact-form,.modal-box{
+  background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.t-item,.skill-card,.pr-item,.c-card{transition:transform .5s var(--spring),border-color .25s,box-shadow .35s}
+.t-item:hover,.skill-card:hover,.pr-item:hover{transform:translateY(-4px);box-shadow:var(--glass-hi),var(--shadow)}
+.chip{background:color-mix(in srgb,var(--card-2) 70%,transparent);border-color:var(--glass-line)}
+.filter{background:var(--glass);border-color:var(--glass-line);transition:all .35s var(--spring)}
+.filter:hover{transform:translateY(-2px)}
+.filter.on{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.modal-backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.modal-box{animation:modal-pop .55s var(--spring)}
+@keyframes modal-pop{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.to-top{background:var(--glass);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  transition:opacity .3s,transform .5s var(--spring),border-color .25s,color .25s;transform:translateY(16px) scale(.9)}
+.to-top.show{transform:none}
+
+/* NumberFlow-style odometer stats */
+.stat b{line-height:1;display:flex;align-items:flex-start}
+.nf-col{display:inline-block;height:1em;overflow:hidden}
+.nf-strip{display:flex;flex-direction:column;transition:transform 1.15s var(--ease-out);will-change:transform}
+.nf-strip span{height:1em;line-height:1}
+.nf-suffix{line-height:1}
+
+/* skills marquee */
+.marquee{overflow:hidden;direction:ltr;border-block:1px solid var(--glass-line);padding:14px 0;
+  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:26px;width:max-content;animation:mq 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-item{white-space:nowrap;color:var(--muted);font-weight:600;font-size:.92rem}
+.mq-dot{color:var(--accent);font-size:.55rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* product name, two-tone */
+.pname{font-family:'Quicksand Variable','Quicksand',sans-serif;font-weight:700;letter-spacing:-.01em;
+  direction:ltr;unicode-bidi:isolate;white-space:nowrap;line-height:1.1}
+.pname-tail{color:var(--pc,var(--accent))}
+.hl-tile .pname{font-size:1.12rem}
+.pcard .pname{font-size:1.85rem}
+.modal-box h3 .pname{font-size:2.2rem}
+.sw-shot .ph .pname{font-size:2.4rem;display:inline-block;margin-bottom:8px}
+
+/* hero product tiles + software cards: spotlight */
+.hl-tile,.pcard{position:relative;overflow:hidden;--mx:50%;--my:50%}
+.hl-tile{background:color-mix(in srgb,var(--bg) 55%,transparent);border-color:var(--glass-line);box-shadow:var(--glass-hi);
+  transition:transform .5s var(--spring),border-color .25s}
+.hl-tile:hover{transform:translateY(-4px) scale(1.02)}
+.pcard{transition:transform .5s var(--spring),box-shadow .35s,border-color .25s}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--glass-hi),0 18px 40px rgba(0,0,0,.28)}
+.hl-tile::before,.pcard::before,.skill-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(340px circle at var(--mx) var(--my),color-mix(in srgb,var(--pc,var(--accent)) 22%,transparent),transparent 65%)}
+.skill-card{position:relative;overflow:hidden;--mx:50%;--my:50%}
+.hl-tile:hover::before,.pcard:hover::before,.skill-card:hover::before{opacity:1}
+.pcard>*,.hl-tile>*{position:relative;z-index:1}
+.badge.live{animation:pulse-dot 2.6s ease-out infinite}
+
+/* drag to reorder */
+.pc-top-end{display:inline-flex;align-items:center;gap:8px}
+.drag-handle{width:32px;height:32px;border-radius:9px;border:1px solid var(--glass-line);background:var(--glass);
+  color:var(--muted);cursor:grab;touch-action:none;font-size:1rem;line-height:1;display:grid;place-items:center;
+  transition:color .2s,border-color .2s,transform .4s var(--spring)}
+.drag-handle:hover{color:var(--accent);border-color:var(--accent);transform:scale(1.08)}
+.drag-handle:active{cursor:grabbing}
+.pcard.dragging{position:fixed;z-index:400;margin:0;pointer-events:none;transition:none;
+  box-shadow:0 30px 60px rgba(0,0,0,.45);border-color:var(--pc,var(--accent))}
+.pcard-ph{border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:var(--radius);
+  background:color-mix(in srgb,var(--accent) 7%,transparent)}
+
+/* spring reveal */
+.reveal{transform:translateY(26px) scale(.985);transition:opacity .8s var(--ease-out),transform .9s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:640px){
+  .hl-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .hl-tile{min-height:76px;padding:10px 4px}
+  .hl-tile .pname{font-size:.92rem}
+  .hl-tile small{font-size:.62rem;letter-spacing:.06em}
+  .pcard .pname{font-size:1.6rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,h1 .accent,.open-pill::before,.badge.live,.modal-box{animation:none}
+  .nf-strip,.reveal,.btn,.icon-btn,.pcard,.hl-tile,.t-item,.skill-card,.pr-item,.filter,.to-top{transition:none}
+  .btn-primary::after{display:none}
+}
+
+/* fixes: odometer digits must not inherit the label span size; gradient contrast on light */
+.stat b span{font-size:inherit;color:inherit}
+:root{--grad2:#4FC9A0}
+:root[data-theme="light"]{--grad2:#0B7A59}
+h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(in srgb,var(--accent) 45%,var(--grad2)) 40%,var(--grad2) 58%,var(--accent) 82%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+.sw-grid{position:relative}
+.hl-tile small{text-align:center;line-height:1.35}

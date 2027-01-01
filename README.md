@@ -19,20 +19,18 @@ No build step, no backend. Works on GitHub Pages and when opened straight from t
 3. Settings → Pages → Source: "Deploy from a branch" → `main` / `(root)` → Save.
 
 ## Still to fill in (search `EDIT` in data.js)
-- `github` link (the GitHub icon/card stays hidden until you set a real link)
-- **youpharma** and **youwidget**: real description, feature list, tech stack, screenshots
-- youmusic (YouTube Music for LG TV): feature list, install method, screenshots
-- Screenshots for every product: put images in `assets/img/projects/` and set
-  `image: "assets/img/projects/youcad.png"` (several images → `gallery: ["...", "..."]`)
+- Screenshots for the three products: put images in `assets/img/projects/` and set
+  `image: "assets/img/projects/cadex.png"` (several images → `gallery: ["...", "..."]`)
 - Arabic CV: add a PDF and set `cv.ar` in `data.js` (the Arabic CV button appears automatically)
 - Photos for the civil projects (`image:` inside the `civil` list)
 
-## Product naming (data.js → `software`)
-Every product is "you" + a short name, with its own accent colour (`color: { d: dark-bg, l: light-bg }`):
-youpharma (mint), youerp (gold), youcad (violet), youweb (blue), yougis (lime), youplan (orange),
-youwidget (magenta), youmusic (rose), youtv (cyan).
-`group: "line"` cards are the big cards; `group: "tool"` cards are the smaller ones.
-`wm: ["you","cad"]` draws the name in the wordmark style. Add a website to **youweb** by adding an entry to its `sites` list.
+## Products (data.js → `software`)
+Three products, each with its own accent colour (`color: { d: dark-bg, l: light-bg }`):
+**PharmaDex** (mint, Egyptian medicines/pharmacy app, in development),
+**ERPDEX** (gold, construction ERP, live at https://erpdex-app.vercel.app),
+**CADex** (violet, CAD tool, in development).
+`mark: ["Pharma","Dex"]` renders the name two-tone. Visitors can drag the cards to
+reorder them; the order is kept in `localStorage` (`swOrder`).
 
 ## Card text & map (data.js)
 - Software cards show `tag` (domain label) and `short` (a one-to-two-line blurb) — keep all `short` texts about the same length so the cards stay uniform. `desc` / `details` appear only in the Details popup.

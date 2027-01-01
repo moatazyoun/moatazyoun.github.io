@@ -26,7 +26,7 @@ const DATA = {
   stats: [
     { value: "4+",  label: { en: "Years of experience",       ar: "سنوات خبرة" } },
     { value: "50+", label: { en: "km of paved corridor",      ar: "كم طرق مرصوفة" } },
-    { value: "9",   label: { en: "Software products",         ar: "منتجات برمجية" } }
+    { value: "3",   label: { en: "Software products",         ar: "منتجات برمجية" } }
   ],
 
   /* ---------- About (from your resume summary) ---------- */
@@ -36,8 +36,8 @@ const DATA = {
         ar: "مهندس مكتب فني بخبرة قوية في مشروعات الطرق والبنية التحتية، تشمل الطرق الحضرية السريعة والطرق الصناعية وأعمال صيانة الطرق ومواقف السيارات العامة." },
       { en: "Strong background in quantity take-offs, BOQ preparation, shop-drawing review, cost estimation and technical coordination with consultants and governmental authorities — supporting large-scale projects in compliance with approved drawings, specifications and applicable codes.",
         ar: "خلفية قوية في حصر الكميات وإعداد جداول الكميات (BOQ) ومراجعة الشوب دروينج وتقدير التكاليف والتنسيق الفني مع الاستشاريين والجهات الحكومية، لدعم المشروعات الكبرى بما يتوافق مع المخططات المعتمدة والمواصفات والأكواد." },
-      { en: "I also build software for the construction industry under the younes brand — from an AI-powered CAD to an ERP for road and bridge contractors — because I know first-hand which tools the technical office actually needs.",
-        ar: "وبصمم وببني برمجيات لقطاع التشييد تحت براند younes، من CAD بالذكاء الاصطناعي لنظام ERP لمقاولي الطرق والكباري، لأني عارف بنفسي إيه الأدوات اللي المكتب الفني محتاجها فعلًا." }
+      { en: "I also build software: PharmaDex, an Egyptian medicines and pharmacy app; ERPDEX, a construction ERP for contracting companies; and CADex, a CAD tool in development — because I know first-hand which tools the job actually needs.",
+        ar: "وبصمم وببني برمجيات كمان: PharmaDex تطبيق أدوية وصيدليات مصري، وERPDEX نظام ERP لشركات المقاولات، وCADex أداة رسم هندسي قيد التطوير — لأني عارف بنفسي إيه الأدوات اللي الشغل محتاجها فعلًا." }
     ],
     facts: [
       { icon: "pin",    k: { en: "Based in",  ar: "المقر" },      v: { en: "Alexandria, Egypt", ar: "الإسكندرية، مصر" } },
@@ -110,25 +110,73 @@ const DATA = {
   ],
 
   /* ---------- Software ----------
-     group "line" = the younes product line (big cards); group "tool" = smaller tools.
-     wm: ["you","cad"] renders the name in the younes wordmark style.
+     Three products: PharmaDex, ERPDEX, CADex.
+     mark: ["Pharma","Dex"] renders the name two-tone (second part in the product colour).
      image: "" shows a placeholder until you add a screenshot path.                    */
   software: [
     {
-      id: "youcad", color: { d: "#A78BFA", l: "#6B46D8" }, group: "line", featured: true, wm: ["you", "cad"],
-      title: { en: "youcad", ar: "youcad" },
+      id: "pharmadex", color: { d: "#4FC9A0", l: "#0B7A59" }, mark: ["Pharma", "Dex"],
+      title: { en: "PharmaDex", ar: "PharmaDex" },
+      tag: { en: "Pharmacy", ar: "صيدلة" },
+      short: { en: "An Egyptian medicines and pharmacy app: a medicines database with dosing, interactions and prices in one place.", ar: "تطبيق أدوية وصيدليات مصري: قاعدة بيانات أدوية بالجرعات والتفاعلات والأسعار في مكان واحد." },
+      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
+      desc: { en: "An Egyptian medicines and pharmacy app built around a structured database of the medicines available on the Egyptian market.",
+              ar: "تطبيق أدوية وصيدليات مصري مبني حوالين قاعدة بيانات منظمة للأدوية المتوفرة في السوق المصري." },
+      details: { en: "PharmaDex brings the Egyptian medicines market into one app: each product with its dosage forms and strengths, dosing information, drug interactions and prices, so pharmacists and patients can find a reliable answer fast instead of searching across scattered sources. The data is curated and reviewed product by product, in Arabic and English.",
+                 ar: "PharmaDex بيجمع سوق الدواء المصري في تطبيق واحد: كل منتج بأشكاله الصيدلية وتركيزاته ومعلومات الجرعات والتفاعلات الدوائية والأسعار، عشان الصيدلي والمريض يلاقوا إجابة موثوقة بسرعة بدل البحث في مصادر متفرقة. البيانات بتتجمع وتتراجع منتج منتج، بالعربي والإنجليزي." },
+      features: [
+        { en: "Database of medicines on the Egyptian market, with dosage forms and strengths", ar: "قاعدة بيانات لأدوية السوق المصري بالأشكال الصيدلية والتركيزات" },
+        { en: "Dosing information per product", ar: "معلومات الجرعات لكل منتج" },
+        { en: "Drug–drug interaction checking", ar: "فحص التفاعلات بين الأدوية" },
+        { en: "Medicine prices kept up to date", ar: "أسعار أدوية محدّثة" },
+        { en: "Bilingual Arabic / English data", ar: "بيانات ثنائية اللغة عربي / إنجليزي" }
+      ],
+      meta: [
+        { k: { en: "Domain", ar: "المجال" }, v: { en: "Egyptian medicines & pharmacies", ar: "الأدوية والصيدليات في مصر" } },
+        { k: { en: "Data", ar: "البيانات" }, v: { en: "Medicines, dosing, interactions, prices", ar: "أدوية وجرعات وتفاعلات وأسعار" } }
+      ],
+      stack: ["Android", "Medicines DB", "Dosing", "Interactions"],
+      image: "", gallery: [], live: "", github: ""
+    },
+    {
+      id: "erpdex", color: { d: "#E3BE4A", l: "#8A6D00" }, mark: ["ERP", "DEX"],
+      title: { en: "ERPDEX", ar: "ERPDEX" },
+      tag: { en: "Construction ERP", ar: "مقاولات" },
+      short: { en: "A live construction ERP: accounting, payment certificates, BOQs, inventory and payroll for contracting companies.", ar: "نظام ERP مقاولات شغال فعليًا: محاسبة ومستخلصات ومقايسات ومخزون ورواتب لشركات المقاولات." },
+      status: { key: "live", en: "Live", ar: "منشور وشغال" },
+      desc: { en: "A construction ERP platform for contracting companies, live on the web.",
+              ar: "منصة ERP لشركات المقاولات، منشورة وشغالة على الويب." },
+      details: { en: "ERPDEX runs the back office of a contracting company in one web platform: accounting, client and subcontractor payment certificates (مستخلصات), bills of quantities (مقايسات), inventory and payroll. It is live at erpdex-app.vercel.app, with a React + TypeScript frontend and Neon Postgres as the database.",
+                 ar: "ERPDEX بيدير شغل شركات المقاولات من منصة ويب واحدة: المحاسبة، ومستخلصات العملاء ومقاولي الباطن، والمقايسات، والمخزون، والرواتب. المنصة منشورة وشغالة على erpdex-app.vercel.app، بواجهة React وTypeScript وقاعدة بيانات Neon Postgres." },
+      features: [
+        { en: "Accounting for contracting companies", ar: "محاسبة لشركات المقاولات" },
+        { en: "Payment certificates (مستخلصات) for clients and subcontractors", ar: "مستخلصات للعملاء ومقاولي الباطن" },
+        { en: "Bills of quantities (مقايسات) and project items", ar: "مقايسات وبنود مشروعات" },
+        { en: "Inventory and warehouse tracking", ar: "مخزون ومتابعة مخازن" },
+        { en: "Payroll for staff and site workers", ar: "رواتب للموظفين وعمال المواقع" }
+      ],
+      meta: [
+        { k: { en: "Frontend", ar: "الواجهة" }, v: { en: "React, TypeScript", ar: "React وTypeScript" } },
+        { k: { en: "Database", ar: "قاعدة البيانات" }, v: { en: "Neon Postgres", ar: "Neon Postgres" } },
+        { k: { en: "Hosting", ar: "الاستضافة" }, v: { en: "Vercel", ar: "Vercel" } }
+      ],
+      stack: ["React", "TypeScript", "Neon Postgres", "Vercel"],
+      image: "", gallery: [], live: "https://erpdex-app.vercel.app", github: ""
+    },
+    {
+      id: "cadex", color: { d: "#A78BFA", l: "#6B46D8" }, mark: ["CAD", "ex"],
+      title: { en: "CADex", ar: "CADex" },
       tag: { en: "CAD", ar: "رسم هندسي" },
-      short: { en: "An AI-powered AutoCAD alternative for Windows and macOS, fast and Mac-styled.", ar: "بديل أوتوكاد بالذكاء الاصطناعي لويندوز وماك، سريع وبواجهة بطابع macOS." },
-      status: { key: "dev", en: "In active development", ar: "قيد التطوير النشط" },
+      short: { en: "An AI-powered AutoCAD alternative for Windows and macOS, fast and Mac-styled — in development.", ar: "بديل أوتوكاد بالذكاء الاصطناعي لويندوز وماك، سريع وبواجهة بطابع macOS — قيد التطوير." },
+      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
       desc: { en: "An AI-powered alternative to AutoCAD, built in Rust for Windows and macOS, with a fast, freeze-free engine and a unified macOS-style interface.",
               ar: "بديل لأوتوكاد بالذكاء الاصطناعي، مبني بلغة Rust لويندوز وماك، بمحرك سريع بدون تهنيج وواجهة موحّدة بطابع macOS." },
-      details: { en: "youcad is a CAD application for engineers who want AutoCAD-class drafting without the weight. It is written in Rust with an immediate-mode UI (egui) on top of a GPU renderer (wgpu), so large drawings stay responsive. The interface is being designed as one coherent system that looks and behaves like a native macOS app, on both Windows and macOS.",
-                 ar: "youcad برنامج CAD للمهندسين اللي عايزين رسم بمستوى أوتوكاد من غير تقل. مكتوب بلغة Rust بواجهة immediate-mode (egui) فوق محرك رسم بالـ GPU (wgpu)، فالرسومات الكبيرة تفضل سريعة. الواجهة بتتصمم كنظام واحد متماسك شكله وسلوكه شبه تطبيقات macOS الأصلية على ويندوز وماك." },
+      details: { en: "CADex is a CAD application for engineers who want AutoCAD-class drafting without the weight. It is written in Rust with an immediate-mode UI (egui) on top of a GPU renderer (wgpu), so large drawings stay responsive. The interface is being designed as one coherent system that looks and behaves like a native macOS app, on both Windows and macOS.",
+                 ar: "CADex برنامج CAD للمهندسين اللي عايزين رسم بمستوى أوتوكاد من غير تقل. مكتوب بلغة Rust بواجهة immediate-mode (egui) فوق محرك رسم بالـ GPU (wgpu)، فالرسومات الكبيرة تفضل سريعة. الواجهة بتتصمم كنظام واحد متماسك شكله وسلوكه شبه تطبيقات macOS الأصلية على ويندوز وماك." },
       features: [
         { en: "AI-powered drafting assistance built into a CAD workflow", ar: "مساعد رسم بالذكاء الاصطناعي مدمج في سير عمل الـ CAD" },
         { en: "One unified UI that matches macOS look and interaction", ar: "واجهة واحدة موحّدة تطابق شكل وتفاعل macOS" },
         { en: "Four identical themes: Normal, Light, Liquid Glass Light and Liquid Glass Dark", ar: "أربع ثيمات بنفس التصميم: Normal وLight وLiquid Glass Light وLiquid Glass Dark" },
-        { en: "Unified buttons and concise, re-laid-out menus with only a few editable options", ar: "أزرار موحّدة وقوائم مختصرة معاد ترتيبها بخيارات تعديل قليلة" },
         { en: "Hideable / collapsible menus with defined motion rules for when they show and hide", ar: "قوائم قابلة للإخفاء والطي بقواعد حركة محددة لظهورها واختفائها" },
         { en: "GPU-accelerated rendering with wgpu", ar: "رسم متسارع بالـ GPU عبر wgpu" },
         { en: "Engine and logic changes aimed at fast, freeze-free performance on large drawings", ar: "تعديلات في المحرك والمنطق لأداء سريع بدون تهنيج مع الرسومات الكبيرة" }
@@ -138,185 +186,7 @@ const DATA = {
         { k: { en: "Built with", ar: "المبني بـ" }, v: { en: "Rust, egui, wgpu", ar: "Rust وegui وwgpu" } },
         { k: { en: "My role", ar: "دوري" }, v: { en: "Product design & development", ar: "تصميم المنتج وتطويره" } }
       ],
-      stack: ["Rust", "egui", "wgpu", "AI", "Windows", "macOS"],
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "youpharma", color: { d: "#4FC9A0", l: "#0B7A59" }, group: "line", wm: ["you", "pharma"],
-      title: { en: "youpharma", ar: "youpharma" },
-      tag: { en: "Pharmacy", ar: "صيدلة" },
-      short: { en: "Finds medicine and pharmacy offers and gathers them in one place.", ar: "يجيب عروض الأدوية والمنتجات الصيدلية ويجمعها لك في مكان واحد." },
-      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
-      desc: { en: "An app that finds medicine offers and pharmacy deals and brings them together in one place.",
-              ar: "تطبيق بيجيب عروض الأدوية والمنتجات الصيدلية ويجمعها في مكان واحد." },
-      details: { en: "youpharma collects medicine offers and similar pharmacy deals in one app, so you do not have to search for them one by one. It is in active development; detailed features, tech stack and screenshots will be added here.",   // (EDIT)
-                 ar: "youpharma بيجيب عروض الأدوية وما شابهها من عروض الصيدليات في تطبيق واحد، من غير ما تدوّر عليها واحدة واحدة. تحت التطوير حاليًا، وهتتضاف هنا المميزات التفصيلية والتقنيات ولقطات الشاشة." },
-      features: [],                                                                                                   // (EDIT) add features here
-      meta: [ { k: { en: "Domain", ar: "المجال" }, v: { en: "Pharmacy offers", ar: "عروض الصيدليات" } } ],
-      stack: ["Pharmacy", "Offers"],                                                                                  // (EDIT)
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "youerp", color: { d: "#E3BE4A", l: "#8A6D00" }, group: "line", wm: ["you", "erp"],
-      title: { en: "youerp", ar: "youerp" },
-      tag: { en: "ERP", ar: "إدارة مشروعات" },
-      short: { en: "A construction ERP for Egyptian road and bridge projects, with Gemini AI.", ar: "نظام ERP لإدارة مشروعات الطرق والكباري في مصر مع تكامل Gemini AI." },
-      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
-      desc: { en: "A construction ERP for managing Egyptian road and bridge projects, with Gemini AI integration.",
-              ar: "نظام ERP لإدارة مشروعات الطرق والكباري في مصر مع تكامل مع Gemini AI." },
-      details: { en: "youerp (originally named Bunyan / بنيان) is a full-stack web ERP for contractors who build roads and bridges in Egypt. A React + TypeScript frontend talks to a Node.js / Express backend, with Google's Gemini API providing the AI features. The codebase went through a full audit and restructuring and is delivered with zero TypeScript errors.",
-                 ar: "youerp (اسمه الأصلي بنيان) نظام ERP متكامل على الويب لمقاولي الطرق والكباري في مصر. واجهة React وTypeScript بتتكلم مع سيرفر Node.js وExpress، وAPI الخاص بـ Gemini من جوجل بيقدّم مميزات الذكاء الاصطناعي. الكود عدّى على مراجعة وإعادة هيكلة شاملة وتم تسليمه بدون أي أخطاء TypeScript." },
-      features: [
-        { en: "Built for Egyptian road and bridge construction management", ar: "مبني لإدارة مشروعات الطرق والكباري في مصر" },
-        { en: "AI features powered by Google Gemini", ar: "مميزات ذكاء اصطناعي بواسطة Google Gemini" },
-        { en: "Authentication and protected routes", ar: "تسجيل دخول وحماية للصفحات" },
-        { en: "State persistence across all main entities (localStorage), with collision-safe IDs", ar: "حفظ الحالة لكل الكيانات الرئيسية (localStorage) مع معرّفات (IDs) آمنة من التكرار" },
-        { en: "Strictly typed TypeScript codebase — zero errors after a full audit", ar: "كود TypeScript بتايبنج صارم — صفر أخطاء بعد مراجعة شاملة" },
-        { en: "Deployed on Vercel with PostgreSQL; a desktop version (Electron / Tauri) is being explored", ar: "منشور على Vercel مع PostgreSQL، ونسخة سطح المكتب (Electron / Tauri) تحت الدراسة" }
-      ],
-      meta: [
-        { k: { en: "Frontend", ar: "الواجهة" }, v: { en: "React, TypeScript, Vite", ar: "React وTypeScript وVite" } },
-        { k: { en: "Backend", ar: "الخلفية" }, v: { en: "Node.js, Express, PostgreSQL", ar: "Node.js وExpress وPostgreSQL" } },
-        { k: { en: "AI", ar: "الذكاء الاصطناعي" }, v: { en: "Google Gemini API", ar: "Google Gemini API" } },
-        { k: { en: "Hosting", ar: "الاستضافة" }, v: { en: "Vercel", ar: "Vercel" } }
-      ],
-      stack: ["React", "Express", "Vite", "TypeScript", "PostgreSQL", "Gemini AI"],
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "youwidget", color: { d: "#E27FD3", l: "#A8329B" }, group: "line", wm: ["you", "widget"],
-      title: { en: "youwidget", ar: "youwidget" },
-      tag: { en: "Desktop", ar: "سطح المكتب" },
-      short: { en: "A custom dock for Windows desktops, in development.", ar: "دوك مخصص لسطح مكتب ويندوز، قيد التطوير حاليًا." },
-      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
-      desc: { en: "A custom dock for Windows desktops.",                                   // (EDIT) add the real feature list
-              ar: "دوك مخصص لسطح مكتب ويندوز." },
-      details: { en: "A custom dock for Windows. Detailed features, tech stack and screenshots will be added here.",   // (EDIT)
-                 ar: "دوك مخصص لويندوز. هتتضاف هنا المميزات التفصيلية والتقنيات ولقطات الشاشة." },
-      features: [],                                                                                                   // (EDIT) add features here
-      meta: [ { k: { en: "Platform", ar: "المنصة" }, v: { en: "Windows", ar: "ويندوز" } } ],
-      stack: ["Windows", "Desktop"],                                                                                  // (EDIT)
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "youweb", color: { d: "#6C9CFF", l: "#2F5FD0" }, group: "line", featured: true, wm: ["you", "web"],
-      title: { en: "youweb", ar: "youweb" },
-      tag: { en: "Websites", ar: "مواقع" },
-      short: { en: "Responsive bilingual company websites, starting with Kinetic Egypt.", ar: "مواقع شركات متجاوبة وثنائية اللغة، أولها موقع كينيتك مصر." },
-      status: { key: "live", en: "Live", ar: "منشور" },
-      desc: { en: "Website design and development: responsive, bilingual (Arabic / English) company websites built from scratch.",
-              ar: "تصميم وتطوير المواقع: مواقع شركات متجاوبة وثنائية اللغة (عربي / إنجليزي) مبنية من الصفر." },
-      details: { en: "Every website I design and build lives under youweb. The first is the corporate site of Kinetic for Engineering & Contracting, an MEP (mechanical, electrical, plumbing) contractor in Alexandria: an Arabic-first RTL site with a full English version, a searchable project portfolio, an employee portal and quality / HSE policy pages.",
-                 ar: "كل موقع بصممه وببنيه بيتحط تحت youweb. أول موقع هو موقع شركة كينيتك للهندسة والمقاولات (MEP) بالإسكندرية: موقع عربي RTL بنسخة إنجليزية كاملة، وسابقة أعمال قابلة للبحث، وبوابة للموظفين وصفحات سياسات الجودة والصحة والسلامة." },
-      features: [
-        { en: "Arabic-first RTL site with a complete English version and a language switch", ar: "موقع عربي RTL بنسخة إنجليزية كاملة وزر تبديل اللغة" },
-        { en: "Multi-page structure: home, about, portfolio, contact, employee portal and policy pages", ar: "هيكل متعدد الصفحات: الرئيسية ومن نحن وسابقة الأعمال والتواصل وبوابة الموظفين وصفحات السياسات" },
-        { en: "Live portfolio with instant search by client / consultant and filters by discipline (HVAC, plumbing, electrical, fire protection, infrastructure)", ar: "سابقة أعمال بحث فوري بالعميل / الاستشاري وفلاتر حسب التخصص (تكييف وسباكة وكهرباء ومكافحة حريق وشبكات بنية تحتية)" },
-        { en: "Services section covering HVAC, BMS & security, plumbing, fire-fighting and electrical works", ar: "قسم خدمات يغطي التكييف وBMS والأمن والسباكة ومكافحة الحريق والأعمال الكهربائية" },
-        { en: "Employee portal with company-email setup guides for every platform and direct webmail access", ar: "بوابة موظفين بشرح إعداد بريد الشركة لكل المنصات ودخول مباشر للـ webmail" },
-        { en: "Team section, partners logo carousel, vision & mission and a message from the general manager", ar: "قسم الفريق وشريط شعارات الشركاء والرؤية والمهمة وكلمة المدير العام" },
-        { en: "Quality and Health & Safety policy pages, contact / quote-request page", ar: "صفحات سياسة الجودة والصحة والسلامة وصفحة تواصل وطلب عرض سعر" },
-        { en: "SEO and social-sharing metadata, responsive on all screen sizes", ar: "بيانات SEO ومشاركة اجتماعية، ومتجاوب مع كل الشاشات" }
-      ],
-      meta: [
-        { k: { en: "Client", ar: "العميل" }, v: { en: "Kinetic for Engineering & Contracting (MEP)", ar: "كينيتك للهندسة والمقاولات (MEP)" } },
-        { k: { en: "Languages", ar: "اللغات" }, v: { en: "Arabic (RTL) and English", ar: "العربية (RTL) والإنجليزية" } },
-        { k: { en: "Built with", ar: "المبني بـ" }, v: { en: "HTML, CSS, JavaScript", ar: "HTML وCSS وJavaScript" } }
-      ],
-      stack: ["HTML", "CSS", "JavaScript", "RTL / LTR", "SEO"],
-      sites: [
-        { name: { en: "Kinetic Egypt", ar: "كينيتك مصر" }, url: "https://kineticegypt.com",
-          desc: { en: "Bilingual corporate website — MEP contractor, Alexandria", ar: "موقع شركة ثنائي اللغة — مقاولات MEP، الإسكندرية" } }
-      ],
-      image: "", gallery: [], live: "https://kineticegypt.com", github: ""
-    },
-    {
-      id: "gis", group: "tool", color: { d: "#A6D957", l: "#50700C" }, wm: ["you", "gis"],
-      title: { en: "yougis", ar: "yougis" },
-      tag: { en: "GIS", ar: "خرائط" },
-      short: { en: "Overlays land parcels on KML road plans in the browser, nothing uploaded.", ar: "يركّب قطع الأراضي فوق مخططات الطرق KML داخل المتصفح بدون رفع أي ملفات." },
-      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
-      desc: { en: "Overlays land-parcel data on KML road plans, entirely in the browser — no files ever leave the device.",
-              ar: "تراكب بيانات قطع الأراضي فوق مخططات الطرق بصيغة KML، بالكامل داخل المتصفح ولا يتم رفع أي ملفات." },
-      details: { en: "A web GIS tool for road projects: load a KML road plan, overlay land-parcel data on it and see which parcels the alignment touches. Because road plans and parcel files are sensitive governmental data, all processing is client-side only. It was planned before coding, with a full specification (features, edge cases and a phased roadmap).",
-                 ar: "أداة GIS على الويب لمشروعات الطرق: بتحمّل مخطط طريق بصيغة KML، وتركّب عليه بيانات قطع الأراضي وتشوف القطع اللي المحور بيمسّها. ولأن مخططات الطرق وملفات القطع بيانات حكومية حساسة، كل المعالجة على جهاز المستخدم فقط. اتخططت قبل البرمجة بمواصفات كاملة (المميزات والحالات الحدّية وخارطة طريق على مراحل)." },
-      features: [
-        { en: "Overlay of land-parcel data on KML road plans", ar: "تراكب بيانات قطع الأراضي على مخططات الطرق KML" },
-        { en: "Interactive web map built on Leaflet", ar: "خريطة تفاعلية على الويب مبنية على Leaflet" },
-        { en: "Geometry operations powered by turf.js", ar: "عمليات هندسية مكانية بواسطة turf.js" },
-        { en: "100% client-side processing — nothing is uploaded", ar: "معالجة 100% على جهاز المستخدم — لا يتم رفع أي شيء" },
-        { en: "Spec-driven build: SPEC.md with edge cases and a phased implementation roadmap", ar: "بناء قائم على مواصفات: ملف SPEC.md بالحالات الحدّية وخارطة تنفيذ على مراحل" }
-      ],
-      meta: [
-        { k: { en: "Built with", ar: "المبني بـ" }, v: { en: "Vite, React, TypeScript, Leaflet, turf.js", ar: "Vite وReact وTypeScript وLeaflet وturf.js" } },
-        { k: { en: "Privacy", ar: "الخصوصية" }, v: { en: "Client-side only", ar: "على جهاز المستخدم فقط" } }
-      ],
-      stack: ["React", "TypeScript", "Leaflet", "turf.js"],
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "sched", group: "tool", color: { d: "#F59E4B", l: "#A35305" }, wm: ["you", "plan"],
-      title: { en: "youplan", ar: "youplan" },
-      tag: { en: "Scheduling", ar: "جدولة" },
-      short: { en: "Arabic multi-project scheduler with Gantt, Egyptian holidays and BOQ tracking.", ar: "جدولة عربية لعدة مشروعات بمخطط Gantt وإجازات مصر الرسمية وتتبع BOQ." },
-      status: { key: "live", en: "Ready to use", ar: "جاهز للاستخدام" },
-      desc: { en: "Arabic multi-project scheduler with Gantt charts, Egyptian public holidays and BOQ / progress tracking in one HTML file.",
-              ar: "جدولة عربية لعدة مشروعات بمخططات Gantt والإجازات الرسمية في مصر وتتبع BOQ والتقدم في ملف HTML واحد." },
-      details: { en: "An Arabic construction scheduling web app delivered as a single self-hosted HTML file. It manages several projects at once, draws Gantt charts that understand Egyptian public holidays, and tracks the financial side — BOQ items and progress — alongside the schedule. Data is saved in the browser, so it works offline with no server.",
-                 ar: "تطبيق ويب عربي لجدولة مشروعات التشييد في ملف HTML واحد بيتخزّن بنفسك. بيدير أكتر من مشروع في نفس الوقت، وبيرسم مخططات Gantt بتراعي الإجازات الرسمية في مصر، وبيتابع الجانب المالي — بنود الـ BOQ ونسب التقدم — جنب الجدول الزمني. البيانات بتتحفظ في المتصفح فبيشتغل بدون إنترنت وبدون سيرفر." },
-      features: [
-        { en: "Multiple projects in one app", ar: "عدة مشروعات في تطبيق واحد" },
-        { en: "Gantt charts for scheduling and progress", ar: "مخططات Gantt للجدولة والتقدم" },
-        { en: "Egyptian public-holiday awareness in working-day calculations", ar: "مراعاة الإجازات الرسمية المصرية في حساب أيام العمل" },
-        { en: "Financial tracking of BOQ items and progress", ar: "تتبع مالي لبنود الـ BOQ ونسب التقدم" },
-        { en: "Arabic interface; saves data in the browser (localStorage)", ar: "واجهة عربية وحفظ البيانات في المتصفح (localStorage)" },
-        { en: "Single HTML file — no server or installation needed", ar: "ملف HTML واحد — بدون سيرفر أو تثبيت" }
-      ],
-      meta: [
-        { k: { en: "Format", ar: "الصيغة" }, v: { en: "Single self-hosted HTML file", ar: "ملف HTML واحد" } },
-        { k: { en: "Language", ar: "اللغة" }, v: { en: "Arabic", ar: "العربية" } },
-        { k: { en: "Works", ar: "التشغيل" }, v: { en: "Offline", ar: "بدون إنترنت" } }
-      ],
-      stack: ["HTML", "JavaScript", "Gantt", "localStorage"],
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "ytm-lg", group: "tool", color: { d: "#F2708A", l: "#C2284F" }, wm: ["you", "music"],
-      title: { en: "youmusic", ar: "youmusic" },
-      tag: { en: "Music", ar: "موسيقى" },
-      short: { en: "A custom YouTube Music app for LG webOS TVs, built for the remote.", ar: "يوتيوب ميوزك مخصص لشاشات LG webOS ومصمم للتصفح بالريموت." },
-      status: { key: "dev", en: "Custom build", ar: "نسخة مخصصة" },
-      desc: { en: "A custom YouTube Music app for LG webOS smart TVs, designed for remote-control navigation.",   // (EDIT) add exact features
-              ar: "تطبيق يوتيوب ميوزك مخصص لشاشات LG بنظام webOS، مصمم للتصفح بالريموت." },
-      details: { en: "A YouTube Music app made for LG webOS smart TVs, designed around the TV remote and the big screen. Detailed features, install method and screenshots will be added here.",   // (EDIT)
-                 ar: "تطبيق يوتيوب ميوزك مصمم لشاشات LG بنظام webOS، مبني حوالين ريموت التلفزيون والشاشة الكبيرة. هتتضاف هنا المميزات التفصيلية وطريقة التثبيت ولقطات الشاشة." },
-      features: [],                                                                                          // (EDIT) add features here
-      meta: [ { k: { en: "Platform", ar: "المنصة" }, v: { en: "LG webOS smart TVs", ar: "شاشات LG بنظام webOS" } } ],
-      stack: ["webOS", "TV UI"],
-      image: "", gallery: [], live: "", github: ""
-    },
-    {
-      id: "lg-launcher", group: "tool", color: { d: "#3CCFD0", l: "#0B7F87" }, wm: ["you", "tv"],
-      title: { en: "youtv", ar: "youtv" },
-      tag: { en: "TV", ar: "تلفزيون" },
-      short: { en: "A replacement LG TV launcher: HDMI first, with prayer-times and weather widgets.", ar: "لانشر بديل لشاشات LG يبدأ بـ HDMI مع ودجت الصلاة والطقس." },
-      status: { key: "dev", en: "In development", ar: "قيد التطوير" },
-      desc: { en: "A custom launcher for LG webOS TVs: HDMI source first with a live mini preview, all installed apps detected, plus prayer-times and weather widgets.",
-              ar: "لانشر مخصص لشاشات LG بنظام webOS: مصدر HDMI أولًا مع معاينة مصغرة، واكتشاف كل التطبيقات المثبتة، مع ودجت لمواقيت الصلاة والطقس." },
-      details: { en: "A full replacement home screen for LG webOS TVs. It starts in place of the official launcher, finds every installed app (store and non-store), and opens with the HDMI source focused and a small live preview of whatever is connected. The look is a dark, glassy, Arabic-friendly right-to-left interface that keeps each app's official identity in the app bar. Developed and tested on an LG 55UP7760PVB running webOS 6.5.",
-                 ar: "شاشة رئيسية بديلة بالكامل لشاشات LG بنظام webOS. بتشتغل بدل اللانشر الرسمي، وبتلاقي كل التطبيقات المثبتة (من المتجر وخارجه)، وبتفتح على مصدر HDMI متركّز عليه مع معاينة مصغرة حية للجهاز المتصل. الشكل واجهة داكنة زجاجية من اليمين لليسار بتحافظ على هوية كل تطبيق في شريط التطبيقات. اتطوّر واتجرّب على LG 55UP7760PVB بنظام webOS 6.5." },
-      features: [
-        { en: "Starts in place of the official launcher", ar: "بيشتغل بدل اللانشر الرسمي" },
-        { en: "Detects all installed apps — store and non-store", ar: "بيكتشف كل التطبيقات المثبتة — من المتجر وخارجه" },
-        { en: "HDMI is the first, auto-focused option, with a mini live preview of the connected source", ar: "HDMI أول خيار ومتركّز تلقائيًا مع معاينة مصغرة حية للمصدر المتصل" },
-        { en: "Prayer-times widget and weather widget for cities worldwide, especially Egypt", ar: "ودجت مواقيت الصلاة وودجت الطقس لمدن العالم وخصوصًا مصر" },
-        { en: "Dark glass, right-to-left interface that keeps official app identities in the app bar", ar: "واجهة داكنة زجاجية من اليمين لليسار بتحافظ على الهوية الرسمية للتطبيقات في شريط التطبيقات" }
-      ],
-      meta: [
-        { k: { en: "Platform", ar: "المنصة" }, v: { en: "LG webOS 6.5 TVs", ar: "شاشات LG بنظام webOS 6.5" } },
-        { k: { en: "Tested on", ar: "اتجرّب على" }, v: { en: "LG 55UP7760PVB", ar: "LG 55UP7760PVB" } }
-      ],
-      stack: ["webOS", "TV UI"],
+      stack: ["Rust", "egui", "wgpu", "AI"],
       image: "", gallery: [], live: "", github: ""
     }
   ],
@@ -369,7 +239,7 @@ const I18N = {
     hero_open: "Open to opportunities in the Gulf region and Egypt",
     hero_cta1: "View Projects", hero_cta2: "Download CV",
     about_h: "About me", exp_h: "Experience & education", skills_h: "Skills",
-    sw_h: "Software I've built", sw_sub: "The younes product line: youpharma, youerp, youcad and more.",
+    sw_h: "Software I've built", sw_sub: "Three products — PharmaDex, ERPDEX and CADex. Drag the cards to reorder them.",
     tools_h: "More tools", feat_h: "Key features",
     pr_h: "Civil engineering projects", cv_h: "Resume",
     cv_text: "Download my full CV for the complete list of projects, responsibilities and qualifications.",
@@ -379,7 +249,7 @@ const I18N = {
     role: "My work", client: "Authority", scope: "Scope", period: "Period", mail_sub: "Message from your portfolio",
     contact_email: "Email", contact_phone: "Phone", contact_phone2: "Secondary phone", contact_wa: "WhatsApp", contact_li: "LinkedIn", contact_gh: "GitHub", contact_fb: "Facebook", contact_loc: "Location",
     soon: "Screenshot coming soon",
-    hl_h: "The younes product line", map_m: "Map", map_s: "Satellite", open_map: "Open in Google Maps", loc: "Location", approx: "Approximate location", show_map: "Show on map"
+    hl_h: "My software products", map_m: "Map", map_s: "Satellite", open_map: "Open in Google Maps", loc: "Location", approx: "Approximate location", show_map: "Show on map", drag: "Drag to reorder"
   },
   ar: {
     skip: "تخطي إلى المحتوى", nav_about: "نبذة", nav_experience: "الخبرات", nav_skills: "المهارات", nav_software: "البرمجيات", nav_projects: "المشروعات", nav_contact: "تواصل",
@@ -388,7 +258,7 @@ const I18N = {
     hero_open: "متاح لفرص في منطقة الخليج ومصر",
     hero_cta1: "شاهد المشروعات", hero_cta2: "تحميل السيرة الذاتية",
     about_h: "نبذة عني", exp_h: "الخبرات والتعليم", skills_h: "المهارات",
-    sw_h: "البرمجيات اللي عملتها", sw_sub: "خط منتجات younes، مبني للمهندسين والمقاولين.",
+    sw_h: "البرمجيات اللي عملتها", sw_sub: "ثلاثة منتجات — PharmaDex وERPDEX وCADex. اسحب الكروت لإعادة ترتيبها.",
     tools_h: "أدوات أخرى", feat_h: "أهم المميزات",
     pr_h: "مشروعات الهندسة المدنية", cv_h: "السيرة الذاتية",
     cv_text: "حمّل سيرتي الذاتية الكاملة لقائمة المشروعات والمسؤوليات والمؤهلات بالتفصيل.",
@@ -398,6 +268,6 @@ const I18N = {
     role: "شغلي", client: "الجهة", scope: "نطاق العمل", period: "المدة", mail_sub: "رسالة من البورتفوليو",
     contact_email: "البريد", contact_phone: "الهاتف", contact_phone2: "هاتف آخر", contact_wa: "واتساب", contact_li: "لينكدإن", contact_gh: "جيت هاب", contact_fb: "فيسبوك", contact_loc: "الموقع",
     soon: "لقطة الشاشة قريبًا",
-    hl_h: "خط منتجات younes", map_m: "خريطة", map_s: "قمر صناعي", open_map: "افتح في خرائط جوجل", loc: "الموقع", approx: "الموقع تقريبي", show_map: "اعرض على الخريطة"
+    hl_h: "منتجاتي البرمجية", map_m: "خريطة", map_s: "قمر صناعي", open_map: "افتح في خرائط جوجل", loc: "الموقع", approx: "الموقع تقريبي", show_map: "اعرض على الخريطة", drag: "اسحب لإعادة الترتيب"
   }
 };

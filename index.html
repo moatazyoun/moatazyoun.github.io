@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moataz Younes | Roads &amp; Infrastructure Engineer</title>
-<meta name="description" content="Moataz Younes — Technical Office Engineer (Roads & Infrastructure) in Alexandria, Egypt, and builder of the younes software line: youpharma, youerp, youcad, youweb and more.">
+<meta name="description" content="Moataz Younes — Technical Office Engineer (Roads & Infrastructure) in Alexandria, Egypt, and builder of PharmaDex, ERPDEX and CADex.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moataz Younes | Roads & Infrastructure Engineer">
-<meta property="og:description" content="Technical Office Engineer for roads & infrastructure, and builder of the younes software line.">
+<meta property="og:description" content="Technical Office Engineer for roads & infrastructure, and builder of PharmaDex, ERPDEX and CADex.">
 <meta property="og:image" content="assets/img/og-cover.png">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -35,6 +35,7 @@
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
@@ -72,9 +73,11 @@
       </div>
       <div class="stats reveal" id="stats"></div>
       </div>
-      <aside class="hero-line reveal" id="heroLine" aria-label="younes products"></aside>
+      <aside class="hero-line reveal" id="heroLine" aria-label="Software products"></aside>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
   <!-- ABOUT -->
   <section class="section" id="about">
