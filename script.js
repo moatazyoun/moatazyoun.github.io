@@ -456,6 +456,20 @@
     }
   }
 
+  /* ---------- 3D tilt on software cards (Affect UI / Animate UI style) ---------- */
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.pcard');
+      $$('.pcard').forEach(function (c) { if (c !== card) c.style.transform = ''; });
+      if (!card || card.classList.contains('dragging')) return;
+      var r = card.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - .5) * -6;
+      var ry = ((e.clientX - r.left) / r.width - .5) * 8;
+      card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
+    });
+    document.addEventListener('pointerleave', function () { $$('.pcard').forEach(function (c) { c.style.transform = ''; }); }, true);
+  }
+
   renderAll();
   paintProgress();
 })();

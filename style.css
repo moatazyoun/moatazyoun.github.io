@@ -488,3 +488,17 @@ h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(i
 .hl-tile small{text-align:center;line-height:1.35}
 
 .sw-shot img[src^="data:"]{object-fit:contain;background:#000}
+
+/* younes official logo */
+.ylogo{height:34px;width:auto;display:block}
+.foot-brand .ylogo{height:40px}
+.ylogo-dark{display:none}
+:root[data-theme="dark"] .ylogo-dark{display:block}
+:root[data-theme="dark"] .ylogo-light{display:none}
+.brand{padding-bottom:0}
+
+/* tilt + logo polish */
+.pcard{transition:transform .45s var(--spring),border-color .25s;will-change:transform}
+.ylogo{transition:transform .45s var(--spring),filter .3s}
+.brand:hover .ylogo{transform:translateY(-1px) scale(1.03);filter:drop-shadow(0 4px 14px rgba(227,190,74,.35))}
+@media (prefers-reduced-motion:reduce){.pcard,.ylogo{transition:none}}
