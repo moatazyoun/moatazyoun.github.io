@@ -503,3 +503,12 @@ h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(i
 .ylogo{transition:transform .45s var(--spring),filter .3s}
 .brand:hover .ylogo{transform:translateY(-1px) scale(1.03);filter:drop-shadow(0 4px 14px rgba(227,190,74,.35))}
 @media (prefers-reduced-motion:reduce){.pcard,.ylogo{transition:none}}
+
+/* product logos */
+.plogo-wrap{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.plogo{height:36px;width:auto;max-width:min(190px,100%);object-fit:contain;display:block}
+.hl-tile .plogo{height:auto;max-height:30px;max-width:100%}
+.plogo-dark{display:none!important}
+:root[data-theme="dark"] .plogo-dark{display:block!important}
+:root[data-theme="dark"] .plogo-light{display:none!important}
+@media (max-width:640px){.plogo{height:30px;max-width:150px}.hl-tile .plogo{height:26px;max-width:132px}}
