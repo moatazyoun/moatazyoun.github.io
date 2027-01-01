@@ -11,7 +11,17 @@
 <meta property="og:image" content="assets/img/og-cover.png">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20270101-logo">
+<style id="ylogo-fix">
+.brand{display:flex;align-items:center;flex:0 0 auto;min-width:0}
+.brand .ylogo{height:32px!important;width:auto!important;max-width:150px;object-fit:contain}
+.foot-brand{display:flex;align-items:center}
+.foot-brand .ylogo{height:38px!important;width:auto!important;max-width:180px;object-fit:contain}
+.ylogo-dark{display:none!important}
+:root[data-theme="dark"] .ylogo-dark{display:block!important}
+:root[data-theme="dark"] .ylogo-light{display:none!important}
+@media (max-width:640px){.brand .ylogo{height:26px!important;max-width:118px}.foot-brand .ylogo{height:32px!important;max-width:150px}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -184,7 +194,7 @@
   </div>
 </div>
 
-<script src="data.js"></script>
-<script src="script.js"></script>
+<script src="data.js?v=20270101-logo"></script>
+<script src="script.js?v=20270101-logo"></script>
 </body>
 </html>

@@ -490,8 +490,9 @@ h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(i
 .sw-shot img[src^="data:"]{object-fit:contain;background:#000}
 
 /* younes official logo */
-.ylogo{height:34px;width:auto;display:block}
-.foot-brand .ylogo{height:40px}
+.ylogo{height:32px;width:auto;max-width:150px;object-fit:contain;display:block;flex:0 0 auto}
+.foot-brand .ylogo{height:38px;max-width:180px}
+@media (max-width:640px){.brand .ylogo{height:26px;max-width:118px}.foot-brand .ylogo{height:32px;max-width:150px}}
 .ylogo-dark{display:none}
 :root[data-theme="dark"] .ylogo-dark{display:block}
 :root[data-theme="dark"] .ylogo-light{display:none}
