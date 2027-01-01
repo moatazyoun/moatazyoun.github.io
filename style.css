@@ -486,3 +486,5 @@ html[dir="rtl"] .section-head h2::after{background:linear-gradient(-90deg,var(--
 h1 .accent{background-image:linear-gradient(100deg,var(--accent) 15%,color-mix(in srgb,var(--accent) 45%,var(--grad2)) 40%,var(--grad2) 58%,var(--accent) 82%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
 .sw-grid{position:relative}
 .hl-tile small{text-align:center;line-height:1.35}
+
+.sw-shot img[src^="data:"]{object-fit:contain;background:#000}
